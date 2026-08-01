@@ -76,12 +76,11 @@ static void apply_policy_to_core(int core_id, const core_stat_t *stat)
     load_freq_limits(core_id);
 
     const char *governor;
-    unsigned long max_freq_khz = 0;
+    unsigned long max_freq_khz = g_limits[core_id].valid ? g_limits[core_id].max_khz : 0;
 
     if (stat->temp_c >= BESM_TEMP_HOT_C) {
         governor = "powersave";
         if (g_limits[core_id].valid) {
-
             unsigned long range = g_limits[core_id].max_khz - g_limits[core_id].min_khz;
             max_freq_khz = g_limits[core_id].min_khz + range / 3;
         }
@@ -93,9 +92,6 @@ static void apply_policy_to_core(int core_id, const core_stat_t *stat)
         }
     } else if (stat->load_percent >= BESM_LOAD_HIGH_PERCENT) {
         governor = "performance";
-        if (g_limits[core_id].valid) {
-            max_freq_khz = g_limits[core_id].max_khz;
-        }
     } else {
         governor = "schedutil";
     }
