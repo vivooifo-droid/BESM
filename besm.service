@@ -1,0 +1,21 @@
+[Unit]
+Description=B1ackOS Energy Storage Management Center (BESM)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStartPre=-/sbin/modprobe msr
+ExecStart=/usr/local/sbin/besm --foreground
+Restart=on-failure
+RestartSec=2
+
+User=root
+AmbientCapabilities=CAP_SYS_NICE CAP_SYS_RAWIO CAP_SYS_ADMIN
+CapabilityBoundingSet=CAP_SYS_NICE CAP_SYS_RAWIO CAP_SYS_ADMIN
+NoNewPrivileges=false
+
+ProtectHome=true
+ProtectSystem=false
+
+[Install]
+WantedBy=multi-user.target
